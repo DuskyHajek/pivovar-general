@@ -10,6 +10,7 @@ import { localBusiness } from "@/lib/seo";
 import { formatDate, locPath, place, shop, social, t, wholesaleMail } from "@/lib/site";
 
 const featured = ["grunt-11", "citra-12", "patriot-14", "big-lemonski-14", "chose-gose-10", "betty"];
+const promoSlugs = ["grunt-11", "patriot-14", "chose-gose-10", "betty"];
 
 const breweryShots = [
   { src: "/media/flight.webp", altSk: "Pohár piva pred pivovarom General", altEn: "A glass of beer outside Pivovar General" },
@@ -20,6 +21,7 @@ const breweryShots = [
 
 export function HomeView({ locale }: { locale: Locale }) {
   const picks = featured.flatMap((slug) => beers.filter((beer) => beer.slug === slug));
+  const promoCans = promoSlugs.flatMap((slug) => beers.filter((beer) => beer.slug === slug));
   const sk = locale === "sk";
 
   return (
@@ -46,7 +48,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             </h1>
             <p className="mt-5 max-w-xl text-lg">
               {sk
-                ? "Ležiaky, IPA aj kyseláče z Magnetovej. Predajňa je otvorená cez týždeň, sudy idú do podnikov, plechovky cez e-shop."
+                ? "Ležiaky, IPA aj kyseláče z Magnetovej. Predajňa je otvorená v pracovné dni, sudy idú do podnikov, plechovky cez e-shop."
                 : "Lagers, IPAs and sours from Magnetová. The shop is open on weekdays, kegs go to venues, cans go through the online shop."}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -64,18 +66,18 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="mx-auto grid max-w-6xl gap-4 px-4 pb-12 md:grid-cols-3">
         <a href={shop.home} className="lift flex flex-col border border-line bg-foam p-6">
           <p className="text-xs uppercase tracking-[0.18em] text-brand">{t(ui.shop, locale)}</p>
-          <h2 className="mt-3 font-display text-3xl">{sk ? "Objednajte si pohodlne." : "Order it without the trip."}</h2>
+          <h2 className="mt-3 font-display text-3xl">{sk ? "Objednajte v e-shope." : "Order from the shop."}</h2>
           <p className="mt-3 flex-1 text-sm">
-            {sk ? "Plechovky, party súdky a sudy, aj s aktuálnou cenou." : "Cans, party kegs and kegs, with the current price."}
+            {sk ? "Plechovky, party súdky a sudy. Aktuálna cena je tam." : "Cans, party kegs and kegs. The current price is there."}
           </p>
           <span className="mt-5 text-sm text-brand">{sk ? "Otvoriť e-shop" : "Open the shop"}</span>
         </a>
         <VisitPanel locale={locale} layout="card" />
         <a href={wholesaleMail(locale)} className="lift flex flex-col border border-line bg-foam p-6">
           <p className="text-xs uppercase tracking-[0.18em] text-brand">{sk ? "Podnik" : "A venue"}</p>
-          <h2 className="mt-3 font-display text-3xl">{sk ? "General na čap." : "General on tap."}</h2>
+          <h2 className="mt-3 font-display text-3xl">{sk ? "General na čape." : "General on tap."}</h2>
           <p className="mt-3 flex-1 text-sm">
-            {sk ? "Bary, reštaurácie aj pivotéky. Prvý krok je správa Tomášovi." : "Bars, restaurants and bottle shops. The first step is a note to Tomáš."}
+            {sk ? "Bary, reštaurácie aj pivotéky. Veľkoobchod má na starosti Tomáš." : "Bars, restaurants and bottle shops. Tomáš handles wholesale."}
           </p>
           <span className="mt-5 text-sm text-brand">{sk ? "Napísať Tomášovi" : "Email Tomáš"}</span>
         </a>
@@ -83,11 +85,35 @@ export function HomeView({ locale }: { locale: Locale }) {
 
       <section className="mx-auto max-w-6xl px-4 py-8">
         <div>
-          <h2 className="font-display text-4xl tracking-wide sm:text-5xl">{sk ? "Ponuka, ktorá má mená." : "A list with names."}</h2>
-          <Link href={locPath(locale, "/piva")} className="mt-2 inline-block text-sm text-brand underline">
+          <h2 className="font-display text-4xl tracking-wide sm:text-5xl">{sk ? "Každé pivo má meno." : "Every beer has a name."}</h2>
+          <Link href={locPath(locale, "/piva")} className="mt-2 inline-flex min-h-11 items-center text-sm text-brand underline">
             {t(ui.allBeers, locale)}
           </Link>
         </div>
+        <Link
+          href={locPath(locale, "/pexeso")}
+          className="pop mt-6 flex flex-col gap-4 border border-ink bg-header p-4 text-on-header sm:flex-row sm:items-center"
+        >
+          <span className="flex shrink-0">
+            {promoCans.map((beer, index) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={beer.slug}
+                src={beer.image}
+                alt=""
+                className={`h-16 w-12 bg-[#efe4d2] object-contain p-1 sm:h-20 sm:w-14 ${index > 0 ? "-ml-3" : ""}`}
+              />
+            ))}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs uppercase tracking-[0.18em] text-mark">{t(ui.pexesoKicker, locale)}</span>
+            <span className="mt-1 block font-display text-4xl leading-none">{t(ui.pexeso, locale)}</span>
+            <span className="mt-2 block text-sm">{t(ui.pexesoPromo, locale)}</span>
+          </span>
+          <span className="inline-flex min-h-11 w-full items-center justify-center bg-signal px-5 text-sm font-medium text-on-signal sm:w-auto sm:shrink-0">
+            {t(ui.pexesoPlay, locale)}
+          </span>
+        </Link>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {picks.map((beer) => (
             <BeerCard key={beer.slug} beer={beer} locale={locale} />
@@ -98,16 +124,16 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="bg-foam">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/tanks.webp" alt={sk ? "Tanky v pivovare General v Bratislave" : "Tanks at Pivovar General in Bratislava"} className="lift w-full" />
+          <img src="/media/tanks.webp" alt={sk ? "Tanky v pivovare General v Bratislave" : "Tanks at Pivovar General in Bratislava"} className="pop lift w-full" />
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-brand">{sk ? "Mesto a ľudia" : "The city and the people"}</p>
             <h2 className="mt-2 font-display text-4xl leading-none tracking-wide sm:text-5xl">
-              {sk ? "Poctivé pivo, vlastnou cestou." : "Honest beer, their own way."}
+              {sk ? "Od otcovho domáceho varenia po pivovar na Magnetovej." : "From a father’s homebrew to a brewery on Magnetová."}
             </h2>
             <p className="mt-4">
               {sk
-                ? "Za pivovarom stojí Michal Kováč. Skúsenosť z bratislavského podniku 100 pív spojil s otcovým domácim varením. Meno General je pocta Štefánikovi."
-                : "Michal Kováč is behind the brewery. He joined what he learned at the Bratislava bar 100 pív with his father’s homebrewing. The name General honours Štefánik."}
+                ? "Michal Kováč spojil skúsenosť z bratislavského podniku 100 pív s otcovým domácim varením. Meno General je pocta Milanovi Rastislavovi Štefánikovi, generálovi a letcovi."
+                : "Michal Kováč brought what he learned at the Bratislava bar 100 pív together with his father’s homebrewing. The name General honours Milan Rastislav Štefánik, a general and an aviator."}
             </p>
             <ol className="mt-6 grid grid-cols-2 gap-3 text-sm">
               {(sk
@@ -151,7 +177,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {breweryShots.map((shot) => (
-            <a key={shot.src} href={social.instagram} className="lift block overflow-hidden">
+            <a key={shot.src} href={social.instagram} className="pop lift block overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={shot.src} alt={sk ? shot.altSk : shot.altEn} className="aspect-[4/5] w-full object-cover" />
             </a>
@@ -160,7 +186,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16">
-        <h2 className="font-display text-4xl">{sk ? "Zo života pivovaru" : "From the brewery"}</h2>
+        <h2 className="font-display text-4xl">{sk ? "O pive" : "On beer"}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {posts.map((post) => (
             <Link key={post.slug} href={locPath(locale, `/blog/${post.slug}`)} className="lift border border-line bg-foam p-5">

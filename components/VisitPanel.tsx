@@ -40,7 +40,7 @@ export function VisitPanel({ locale, layout }: { locale: Locale; layout: "card" 
 
   if (layout === "card") {
     return (
-      <a href={place.map} className="lift flex flex-col overflow-hidden border border-line bg-foam">
+      <a href={place.map} className="pop lift flex flex-col overflow-hidden border border-line bg-foam">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photo} alt={alt} className="aspect-[16/10] w-full object-cover" />
         <div className="flex flex-1 flex-col p-6">{copy}</div>
@@ -51,7 +51,7 @@ export function VisitPanel({ locale, layout }: { locale: Locale; layout: "card" 
   return (
     <section className="mt-8 grid items-stretch gap-4 md:grid-cols-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photo} alt={alt} className="lift h-64 w-full object-cover md:h-full" />
+      <img src={photo} alt={alt} className="pop lift h-64 w-full object-cover md:h-full" />
       <a href={place.map} className="lift flex flex-col border border-line bg-foam p-6">
         {copy}
       </a>

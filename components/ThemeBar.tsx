@@ -38,19 +38,21 @@ export function ThemeBar({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-1 border-t border-rule bg-header px-3 py-2 text-xs text-on-header">
-      <span className="px-1 opacity-50">{t(ui.look, locale)}</span>
-      {themes.map((id) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => choose(id)}
-          className={theme === id ? "min-h-11 px-3 text-mark underline decoration-2 underline-offset-4" : "min-h-11 px-3 opacity-70 hover:opacity-100"}
-          aria-pressed={theme === id}
-        >
-          {t(ui.themes[id], locale)}
-        </button>
-      ))}
+    <div className="flex flex-col items-center border-b border-rule bg-header px-3 py-1 text-xs text-on-header sm:flex-row sm:justify-center sm:gap-1">
+      <span className="px-1 pt-1 text-center opacity-70 sm:py-0">{t(ui.look, locale)}</span>
+      <span className="flex flex-wrap justify-center">
+        {themes.map((id) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => choose(id)}
+            className={theme === id ? "min-h-11 px-3 text-mark underline decoration-2 underline-offset-4" : "min-h-11 px-3 opacity-70 hover:opacity-100"}
+            aria-pressed={theme === id}
+          >
+            {t(ui.themes[id], locale)}
+          </button>
+        ))}
+      </span>
     </div>
   );
 }

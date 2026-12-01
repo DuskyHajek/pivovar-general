@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { beers, familyOrder } from "../content/beers.ts";
+import { beers, familyOrder, pexesoSlugs } from "../content/beers.ts";
 import { faq } from "../content/faq.ts";
 import { posts } from "../content/posts.ts";
 import { routeCopy } from "../content/routes.ts";
@@ -82,4 +82,14 @@ test("main menu lists every public section in both languages", () => {
   assert.equal(locPath("sk", "/piva#none"), "/piva#none");
   assert.equal(locPath("en", "/piva#none"), "/en/piva#none");
   assert.deepEqual(familyOrder, ["lager", "hop", "sour", "none", "special"]);
+});
+
+test("pexeso uses eight unique cans", () => {
+  assert.equal(pexesoSlugs.length, 8);
+  assert.equal(new Set(pexesoSlugs).size, 8);
+  for (const slug of pexesoSlugs) {
+    const beer = beers.find((item) => item.slug === slug);
+    if (!beer) throw new Error(slug);
+    assert.equal(existsSync(`public${beer.image}`), true);
+  }
 });

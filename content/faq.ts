@@ -43,7 +43,7 @@ export const faq: FaqItem[] = [
   },
   {
     question: {
-      sk: "Chcem General na čap. Čo mám napísať?",
+      sk: "Chcem General na čape. Čo mám napísať?",
       en: "I want General on tap. What should I send?",
     },
     answer: {
@@ -58,7 +58,7 @@ export const faq: FaqItem[] = [
     },
     answer: {
       sk: "Meno je pocta generálovi Milanovi Rastislavovi Štefánikovi. Slogan „pivo, ktoré letí“ stojí na tom istom príbehu. Nie je to náhodná ozdoba.",
-      en: "The name honours General Milan Rastislav Štefánik. The line “beer that flies” comes from that same story. It is not a random decoration.",
+      en: "The name honours General Milan Rastislav Štefánik. The line “beer that flies” comes from that same story.",
     },
   },
   {

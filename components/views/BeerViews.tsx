@@ -21,19 +21,19 @@ export function BeersView({ locale }: { locale: Locale }) {
           ? "Každé pivo má vlastnú stránku. Pri ňom je len to, čo pivovar zverejnil: štýl, stupne, alkohol a balenie. Cena je v e-shope."
           : "Each beer has its own page. It shows only what the brewery has published: style, gravity, alcohol and pack. The price lives in the shop."}
       </p>
-      <div className="sticky top-16 z-30 mt-8 sm:top-[5.5rem]">
+      <div className="sticky top-44 z-30 mt-8 sm:top-40">
         <FamilyBar locale={locale} />
       </div>
       {familyOrder.map((family) => {
         const group = beers.filter((beer) => beer.family === family);
         if (group.length === 0) return null;
         return (
-          <section key={family} id={family} className="mt-12 scroll-mt-40">
+          <section key={family} id={family} className="mt-12 scroll-mt-64">
             <h2 className="font-display text-4xl">{t(ui.families[family], locale)}</h2>
             <p className="mt-2 max-w-2xl text-sm">{t(ui.familyLead[family], locale)}</p>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid md:grid-cols-2 md:gap-x-10">
               {group.map((beer) => (
-                <BeerCard key={beer.slug} beer={beer} locale={locale} />
+                <BeerCard key={beer.slug} beer={beer} locale={locale} variant="board" />
               ))}
             </div>
           </section>

@@ -12,13 +12,13 @@ export function BlogView({ locale }: { locale: Locale }) {
   const sk = locale === "sk";
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="font-display text-4xl leading-none sm:text-6xl">{sk ? "Zo života pivovaru." : "From the brewery."}</h1>
+      <h1 className="font-display text-4xl leading-none sm:text-6xl">{sk ? "O pive." : "On beer."}</h1>
       <p className="mt-4 max-w-2xl">
         {sk ? "Pivné štýly a pohľad do remesla." : "Beer styles and a look at the craft."}
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {posts.map((post) => (
-          <Link key={post.slug} href={locPath(locale, `/blog/${post.slug}`)} className="lift block overflow-hidden border border-line bg-foam">
+          <Link key={post.slug} href={locPath(locale, `/blog/${post.slug}`)} className="pop lift block overflow-hidden border border-line bg-foam">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={post.image} alt="" className="h-56 w-full object-cover" />
             <div className="p-5">
@@ -55,7 +55,7 @@ export function PostView({ locale, slug }: { locale: Locale; slug: string }) {
       <h1 className="mt-2 font-display text-4xl leading-none sm:text-6xl">{t(post.title, locale)}</h1>
       <p className="mt-4 text-lg">{t(post.description, locale)}</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={post.image} alt="" className="mt-8 w-full" />
+      <img src={post.image} alt="" className="pop mt-8 w-full" />
       {post.sections.map((section) => (
         <section key={section.heading.sk} className="mt-8">
           <h2 className="font-display text-3xl">{t(section.heading, locale)}</h2>

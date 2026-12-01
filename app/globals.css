@@ -95,6 +95,24 @@ html[data-theme="original"] .font-display {
   box-shadow: var(--pg-shadow);
 }
 
+@media (hover: hover) {
+  .pop {
+    transition: transform 180ms ease;
+  }
+
+  .pop:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .pop:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 ::selection {
   background: var(--pg-brand);
   color: var(--pg-paper);

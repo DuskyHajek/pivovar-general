@@ -124,7 +124,7 @@ export function postMetadata(locale: Locale, slug: string): Metadata {
   return pageMetadata(locale, `/blog/${slug}`, t(post.title, locale), t(post.description, locale), post.image);
 }
 
-export const staticPaths = ["/", "/piva", "/o-nas", "/kontakt", "/velkoobchod", "/faq", "/blog", "/ochrana-sukromia"];
+export const staticPaths = ["/", "/piva", "/o-nas", "/kontakt", "/velkoobchod", "/faq", "/blog", "/pexeso", "/ochrana-sukromia"];
 
 export function allPaths() {
   return [

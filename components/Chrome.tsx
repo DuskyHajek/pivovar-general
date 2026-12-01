@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { ThemeBar } from "@/components/ThemeBar";
 import { nav, ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { locPath, otherLocale, place, shop, social, t } from "@/lib/site";
@@ -175,7 +174,6 @@ export function Footer({ locale, path }: { locale: Locale; path: string }) {
           </Link>
         </div>
       </div>
-      <ThemeBar locale={locale} />
     </footer>
   );
 }

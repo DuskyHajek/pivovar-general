@@ -115,7 +115,7 @@ export const posts: Article[] = [
         paragraphs: [
           {
             sk: "Výrazné pivo nemusí byť automaticky veľmi horké. Pri ochutnávaní si všímajte vôňu, plnosť, sýtenie aj to, čo zostane po napití. Na tieto otázky neexistuje správna odpoveď. Dôležité je zistiť, čo chutí práve vám.",
-            en: "A vivid beer is not automatically a very bitter one. Notice the aroma, the body, the carbonation and what remains after you swallow. There is no correct answer. The point is to learn what you actually like.",
+            en: "A bold beer is not automatically a very bitter one. Notice the aroma, the body, the carbonation and what remains after you swallow. There is no correct answer. The point is to learn what you actually like.",
           },
           {
             sk: "Nemusíte poznať desiatky štýlov. Začnite tým, čo vám je blízke, a občas skúste niečo nové. Ak máte radi ležiaky, siahnite po inom chmelení. Ak vás lákajú ovocné arómy, skúste pale ale.",

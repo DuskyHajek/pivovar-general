@@ -2,6 +2,17 @@ import type { Beer, BeerFamily, BeerFormat, Copy } from "./types";
 
 export const familyOrder: BeerFamily[] = ["lager", "hop", "sour", "none", "special"];
 
+export const pexesoSlugs = [
+  "grunt-11",
+  "citra-12",
+  "patriot-14",
+  "betty",
+  "chose-gose-10",
+  "big-lemonski-14",
+  "passion-fruit-10",
+  "rainbow-dragon-12",
+];
+
 const can: BeerFormat = {
   kind: "can",
   label: { sk: "Plechovka 500 ml", en: "500 ml can" },

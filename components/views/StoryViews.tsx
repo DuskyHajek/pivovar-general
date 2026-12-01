@@ -29,14 +29,14 @@ export function AboutView({ locale }: { locale: Locale }) {
     <article className="mx-auto max-w-6xl px-4 py-12">
       <p className="text-xs uppercase tracking-[0.2em] text-brand">{sk ? "O nás" : "About"}</p>
       <h1 className="mt-2 max-w-3xl font-display text-4xl leading-none tracking-wide sm:text-6xl">
-        {sk ? "Otec domovarník, syn a meno po Štefánikovi." : "A homebrewing father, a son, and a name for Štefánik."}
+        {sk ? "Otec domovarník, syn a meno po Štefánikovi." : "A homebrewing father, a son, and a brewery named for Štefánik."}
       </h1>
       <div className="mt-8 grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-4">
           <p>
             {sk
-              ? "Prípravy pivovaru sa začali v roku 2016. O dva roky neskôr sa rozbehla testovacia prevádzka. Meno General odkazuje na Milana Rastislava Štefánika. Vlastný príbeh však píšu každou ďalšou várkou."
-              : "Work on the brewery started in 2016. Two years later the trial brewery was running. The name General refers to Milan Rastislav Štefánik. The brewery’s own story is written with every batch after that."}
+              ? "Prípravy pivovaru sa začali v roku 2016. O dva roky neskôr sa rozbehla testovacia prevádzka. Meno General je pocta Milanovi Rastislavovi Štefánikovi."
+              : "Work on the brewery started in 2016. Two years later the trial brewery was running. The name General honours Milan Rastislav Štefánik."}
           </p>
           <p>
             {sk
@@ -55,7 +55,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           </p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/vycap.webp" alt={sk ? "Práca vo varni pivovaru General" : "Work in the Pivovar General brewhouse"} className="w-full" />
+        <img src="/media/vycap.webp" alt={sk ? "Práca vo varni pivovaru General" : "Work in the Pivovar General brewhouse"} className="pop w-full" />
       </div>
       <ol className="mt-12 grid gap-4 sm:grid-cols-4">
         {steps.map((step) => (
@@ -94,7 +94,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         ))}
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/media/lauter.webp" alt={sk ? "Scedzovanie v pivovare General" : "Lautering at Pivovar General"} className="mt-10 w-full" />
+      <img src="/media/lauter.webp" alt={sk ? "Scedzovanie v pivovare General" : "Lautering at Pivovar General"} className="pop mt-10 w-full" />
       <NextStop
         locale={locale}
         links={[
@@ -220,7 +220,7 @@ export function WholesaleView({ locale }: { locale: Locale }) {
       </ol>
       <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/keg-hero.webp" alt={sk ? "Sud Pivovar General" : "A Pivovar General keg"} className="w-full bg-[#efe4d2] object-contain" />
+        <img src="/media/keg-hero.webp" alt={sk ? "Sud Pivovar General" : "A Pivovar General keg"} className="pop w-full bg-[#efe4d2] object-contain" />
         <div className="space-y-4">
           {venues.map(([title, text]) => (
             <section key={title}>
@@ -231,7 +231,7 @@ export function WholesaleView({ locale }: { locale: Locale }) {
           <p className="text-sm">
             {sk
               ? "Na výčap idú KEG sudy, podľa piva aj 15 a 30 litrov. Do predaja plechovky, klasické aj nealkoholické."
-              : "Draught means kegs, including 15 and 30 litres where that beer is offered that way. Packaged sales mean cans, classic and non-alcoholic."}
+              : "Kegs for the tap, in 15 and 30 litres where that beer is sold that way. Packaged sales mean cans, classic and non-alcoholic."}
           </p>
           <a className="inline-flex min-h-11 items-center text-sm underline" href={shop.keg}>
             {sk ? "Sudy v e-shope" : "Kegs in the shop"}

@@ -4,8 +4,8 @@ export const routeCopy: Record<string, { title: Copy; description: Copy }> = {
   "/": {
     title: { sk: "Remeselný pivovar Bratislava", en: "Craft brewery in Bratislava" },
     description: {
-      sk: "Pivovar General z Bratislavy. Predajňa na Magnetovej 13, ležiaky, IPA, kyseláče aj nealko. E-shop a veľkoobchod.",
-      en: "Pivovar General in Bratislava. Shop at Magnetová 13, with lagers, IPAs, sours and non-alcoholic beers. Online shop and wholesale.",
+      sk: "Remeselný pivovar z Bratislavy. Ležiaky, IPA, kyseláče aj nealko z Magnetovej 13. Predajňa, e-shop a veľkoobchod.",
+      en: "A craft brewery in Bratislava. Lagers, IPAs, sours and non-alcoholic beers from Magnetová 13. Shop, online orders and wholesale.",
     },
   },
   "/piva": {
@@ -19,7 +19,7 @@ export const routeCopy: Record<string, { title: Copy; description: Copy }> = {
     title: { sk: "O nás", en: "About" },
     description: {
       sk: "Michal Kováč, otec domovarník a meno po Štefánikovi. Plány 2016, prvé várky 2018, pivovar na Magnetovej v Bratislave.",
-      en: "Michal Kováč, a homebrewing father, and a name for Štefánik. Plans in 2016, first batches in 2018, a brewery on Magnetová in Bratislava.",
+      en: "Michal Kováč, a homebrewing father, and a brewery named for Štefánik. Plans in 2016, first batches in 2018, on Magnetová in Bratislava.",
     },
   },
   "/kontakt": {
@@ -32,7 +32,7 @@ export const routeCopy: Record<string, { title: Copy; description: Copy }> = {
   "/velkoobchod": {
     title: { sk: "Veľkoobchod s pivom", en: "Beer wholesale" },
     description: {
-      sk: "General na čap pre bary, reštaurácie a pivotéky. Sudy aj plechovky, ochutnávka a veľkoobchodný účet.",
+      sk: "General na čape pre bary, reštaurácie a pivotéky. Sudy aj plechovky, ochutnávka a veľkoobchodný účet.",
       en: "General on tap for bars, restaurants and bottle shops. Kegs and cans, a tasting, and a wholesale account.",
     },
   },
@@ -44,10 +44,17 @@ export const routeCopy: Record<string, { title: Copy; description: Copy }> = {
     },
   },
   "/blog": {
-    title: { sk: "Blog", en: "Journal" },
+    title: { sk: "Blog", en: "Blog" },
     description: {
       sk: "Články pivovaru General o ležiaku, IPA a remeselnom pive.",
       en: "Pivovar General articles on lager, IPA and craft beer.",
+    },
+  },
+  "/pexeso": {
+    title: { sk: "Pexeso", en: "Memory" },
+    description: {
+      sk: "Pexeso s plechovkami pivovaru General z Bratislavy. Otočte dvojice a nájdite osem pív.",
+      en: "A memory game with cans from Pivovar General in Bratislava. Turn the pairs and find eight beers.",
     },
   },
   "/ochrana-sukromia": {

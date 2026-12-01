@@ -60,6 +60,10 @@ export const ui = {
   pexesoHidden: { sk: "Skrytá karta", en: "Hidden card" },
   pexesoDone: { sk: "Hotovo.", en: "Done." },
   pexesoMoves: { sk: "Ťahy", en: "Moves" },
+  pexesoTime: { sk: "Čas", en: "Time" },
+  pexesoPairs: { sk: "Dvojice", en: "Pairs" },
+  pexesoMatch: { sk: "Dvojica", en: "Pair" },
+  pexesoBest: { sk: "Najlepšie", en: "Best" },
   pexesoAgain: { sk: "Nová hra", en: "New game" },
   nextStop: { sk: "Ďalej", en: "Next stop" },
   pickup: {
@@ -70,6 +74,7 @@ export const ui = {
   lagerOrIpa: { sk: "Ležiak alebo IPA", en: "Lager or IPA" },
   familiesNav: { sk: "Skupiny pív", en: "Beer groups" },
   themes: {
+    violet: { sk: "Violet", en: "Violet" },
     original: { sk: "Fialová", en: "Purple" },
     green: { sk: "Zelená", en: "Green" },
     night: { sk: "Nočný let", en: "Night flight" },

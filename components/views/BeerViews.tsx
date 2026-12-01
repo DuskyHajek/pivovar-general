@@ -1,17 +1,19 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BeerCard, ShopLinks } from "@/components/BeerCard";
 import { FamilyBar } from "@/components/FamilyBar";
 import { NextStop } from "@/components/NextStop";
 import { JsonLd } from "@/components/SiteFrame";
 import { VisitPanel } from "@/components/VisitPanel";
-import { beers, familyOrder, getBeer } from "@/content/beers";
+import { beers, familyOrder, getBeer, pexesoSlugs } from "@/content/beers";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { productSchema } from "@/lib/seo";
-import { t } from "@/lib/site";
+import { locPath, t } from "@/lib/site";
 
 export function BeersView({ locale }: { locale: Locale }) {
   const sk = locale === "sk";
+  const pexesoCans = pexesoSlugs.flatMap((slug) => beers.filter((beer) => beer.slug === slug)).slice(0, 4);
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <p className="text-xs uppercase tracking-[0.2em] text-brand">Bratislava</p>
@@ -21,14 +23,43 @@ export function BeersView({ locale }: { locale: Locale }) {
           ? "Každé pivo má vlastnú stránku. Pri ňom je len to, čo pivovar zverejnil: štýl, stupne, alkohol a balenie. Cena je v e-shope."
           : "Each beer has its own page. It shows only what the brewery has published: style, gravity, alcohol and pack. The price lives in the shop."}
       </p>
-      <div className="sticky top-44 z-30 mt-8 sm:top-40">
+      <Link
+        href={locPath(locale, "/pexeso")}
+        className="pop mt-8 flex flex-col gap-4 border border-ink bg-header p-4 text-on-header sm:flex-row sm:items-center"
+      >
+        <span className="flex shrink-0">
+          {pexesoCans.map((beer, index) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={beer.slug}
+              src={beer.image}
+              alt=""
+              className={`h-16 w-12 bg-[#efe4d2] object-contain p-1 sm:h-20 sm:w-14 ${index > 0 ? "-ml-3" : ""}`}
+            />
+          ))}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs uppercase tracking-[0.18em] text-mark">{t(ui.pexesoKicker, locale)}</span>
+          <span className="mt-1 block font-display text-4xl leading-none">{t(ui.pexeso, locale)}</span>
+          <span className="mt-2 block text-sm">{t(ui.pexesoPromo, locale)}</span>
+        </span>
+        <span className="inline-flex min-h-11 w-full items-center justify-center bg-signal px-5 text-sm font-medium text-on-signal sm:w-auto sm:shrink-0">
+          {t(ui.pexesoPlay, locale)}
+        </span>
+      </Link>
+      <div className="sticky z-30 mt-8" style={{ top: "var(--header-h, 9rem)" }}>
         <FamilyBar locale={locale} />
       </div>
       {familyOrder.map((family) => {
         const group = beers.filter((beer) => beer.family === family);
         if (group.length === 0) return null;
         return (
-          <section key={family} id={family} className="mt-12 scroll-mt-64">
+          <section
+            key={family}
+            id={family}
+            className="mt-12"
+            style={{ scrollMarginTop: "calc(var(--header-h, 9rem) + var(--family-bar-h, 4rem) + 0.75rem)" }}
+          >
             <h2 className="font-display text-4xl">{t(ui.families[family], locale)}</h2>
             <p className="mt-2 max-w-2xl text-sm">{t(ui.familyLead[family], locale)}</p>
             <div className="mt-5 grid md:grid-cols-2 md:gap-x-10">

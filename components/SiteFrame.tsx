@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AgeNotice } from "@/components/AgeNotice";
 import { Footer, Header } from "@/components/Chrome";
 import { ThemeBar } from "@/components/ThemeBar";
@@ -18,9 +18,24 @@ export function SiteFrame({
   path: string;
   children: React.ReactNode;
 }) {
+  const headerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const apply = () => document.documentElement.style.setProperty("--header-h", `${el.offsetHeight}px`);
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--header-h");
+    };
+  }, []);
 
   return (
     <>
@@ -30,7 +45,7 @@ export function SiteFrame({
       >
         {t(ui.skip, locale)}
       </Link>
-      <div className="sticky top-0 z-40">
+      <div ref={headerRef} className="sticky top-0 z-40">
         <ThemeBar locale={locale} />
         <Header locale={locale} path={path} />
       </div>

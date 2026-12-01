@@ -6,6 +6,7 @@ import { faq } from "../content/faq.ts";
 import { posts } from "../content/posts.ts";
 import { routeCopy } from "../content/routes.ts";
 import { nav } from "../content/ui.ts";
+import { betterRound, formatClock } from "../lib/pexeso.ts";
 import { locPath, social } from "../lib/site.ts";
 
 const shopHosts = [
@@ -57,7 +58,7 @@ test("studio shots, logos and instagram are real files", () => {
     if (!beer.detailImage) continue;
     assert.equal(existsSync(`public${beer.detailImage}`), true);
   }
-  for (const file of ["public/media/logo-vio.png", "public/media/logo-dark.png", "public/media/logo-light.png", "public/media/glass.webp"]) {
+  for (const file of ["public/media/logo-violet.png", "public/media/logo-vio.png", "public/media/logo-dark.png", "public/media/logo-light.png", "public/media/glass.webp"]) {
     assert.equal(existsSync(file), true);
   }
   for (const copy of Object.values(routeCopy)) {
@@ -82,6 +83,18 @@ test("main menu lists every public section in both languages", () => {
   assert.equal(locPath("sk", "/piva#none"), "/piva#none");
   assert.equal(locPath("en", "/piva#none"), "/en/piva#none");
   assert.deepEqual(familyOrder, ["lager", "hop", "sour", "none", "special"]);
+});
+
+test("pexeso clock and best round prefer fewer moves, then less time", () => {
+  assert.equal(formatClock(0), "0:00");
+  assert.equal(formatClock(9), "0:09");
+  assert.equal(formatClock(65), "1:05");
+  assert.equal(formatClock(600), "10:00");
+  assert.equal(betterRound({ seconds: 40, moves: 12 }, null), true);
+  assert.equal(betterRound({ seconds: 50, moves: 10 }, { seconds: 40, moves: 12 }), true);
+  assert.equal(betterRound({ seconds: 30, moves: 12 }, { seconds: 40, moves: 12 }), true);
+  assert.equal(betterRound({ seconds: 20, moves: 14 }, { seconds: 40, moves: 12 }), false);
+  assert.equal(betterRound({ seconds: 40, moves: 12 }, { seconds: 40, moves: 12 }), false);
 });
 
 test("pexeso uses eight unique cans", () => {

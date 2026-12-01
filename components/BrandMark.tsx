@@ -17,6 +17,8 @@ export function Logo({ surface = "header", className, tilt, alt = "Pivovar Gener
       <img src="/media/logo-light.png" alt={alt} className={`logo-light ${size}`} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/media/logo-dark.png" alt={alt} className={`logo-dark ${size}`} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/media/logo-violet.png" alt={alt} className={`logo-violet ${size}`} />
     </span>
   );
 }

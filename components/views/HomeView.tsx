@@ -27,7 +27,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={localBusiness()} />
-      <section className="bg-paper">
+      <section className="home-hero bg-paper">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[0.9fr_1.1fr] md:py-16">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -36,7 +36,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             className="lift order-1 aspect-[4/3] w-full object-cover md:order-2 md:aspect-[5/4]"
             style={{ objectPosition: "100% 42%" }}
           />
-          <div className="order-2 md:order-1">
+          <div className="home-hero-copy order-2 md:order-1">
             <Plane className="mb-3 h-7 w-10 -rotate-6 text-brand" />
             <p className="text-xs uppercase tracking-[0.22em] text-brand">
               {place.city} · {place.street}
@@ -53,10 +53,10 @@ export function HomeView({ locale }: { locale: Locale }) {
                 : "Lagers, IPAs and sours from Magnetová. The shop is open on weekdays, kegs go to venues, cans go through the online shop."}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={shop.home} className="lift bg-signal px-5 py-3 text-sm font-medium text-on-signal">
+              <a href={shop.home} className="home-hero-cta-primary lift bg-signal px-5 py-3 text-sm font-medium text-on-signal">
                 {t(ui.shop, locale)}
               </a>
-              <Link href={locPath(locale, "/piva")} className="lift border border-line px-5 py-3 text-sm">
+              <Link href={locPath(locale, "/piva")} className="home-hero-cta-secondary lift border border-line px-5 py-3 text-sm">
                 {t(ui.beers, locale)}
               </Link>
             </div>

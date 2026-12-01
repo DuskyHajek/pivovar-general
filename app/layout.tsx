@@ -40,12 +40,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const lang = headerList.get("x-locale") === "en" ? "en" : "sk";
 
   return (
-    <html lang={lang} data-theme="green" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${condensed.variable} ${text.variable} h-full`} suppressHydrationWarning>
+    <html lang={lang} data-theme="violet" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${condensed.variable} ${text.variable} h-full`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('pg-theme');document.documentElement.dataset.theme=(t==='original'||t==='night'||t==='green')?t:'green';if(sessionStorage.getItem('pg-age')==='1')document.documentElement.dataset.age='ok'}catch(e){}",
+              "try{var t=localStorage.getItem('pg-theme');document.documentElement.dataset.theme=(t==='violet'||t==='original'||t==='night'||t==='green')?t:'violet';if(sessionStorage.getItem('pg-age')==='1')document.documentElement.dataset.age='ok'}catch(e){}",
           }}
         />
         {children}

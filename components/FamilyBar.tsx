@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { familyOrder } from "@/content/beers";
 import { ui } from "@/content/ui";
 import type { BeerFamily, Locale } from "@/content/types";
@@ -12,6 +12,20 @@ function isFamily(value: string): value is BeerFamily {
 
 export function FamilyBar({ locale }: { locale: Locale }) {
   const [active, setActive] = useState<BeerFamily>("lager");
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const apply = () => document.documentElement.style.setProperty("--family-bar-h", `${el.offsetHeight}px`);
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--family-bar-h");
+    };
+  }, []);
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
@@ -32,8 +46,8 @@ export function FamilyBar({ locale }: { locale: Locale }) {
   }, []);
 
   return (
-    <div className="-mx-4 border-y border-line bg-paper/95 px-4 py-2 backdrop-blur-sm">
-      <nav aria-label={t(ui.familiesNav, locale)} className="flex gap-2 overflow-x-auto">
+    <div ref={barRef} className="-mx-4 border-y border-line bg-paper px-4 py-2">
+      <nav aria-label={t(ui.familiesNav, locale)} className="flex gap-2 overflow-x-auto overscroll-x-contain">
         {familyOrder.map((family) => {
           const current = active === family;
           return (

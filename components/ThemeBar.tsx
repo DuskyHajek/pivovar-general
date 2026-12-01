@@ -5,15 +5,15 @@ import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { t } from "@/lib/site";
 
-const themes = ["original", "green", "night"] as const;
+const themes = ["violet", "original", "green", "night"] as const;
 type Theme = (typeof themes)[number];
 
 function isTheme(value: string | undefined): value is Theme {
-  return value === "original" || value === "green" || value === "night";
+  return value === "violet" || value === "original" || value === "green" || value === "night";
 }
 
 export function ThemeBar({ locale }: { locale: Locale }) {
-  const [theme, setTheme] = useState<Theme>("green");
+  const [theme, setTheme] = useState<Theme>("violet");
 
   useEffect(() => {
     let saved: string | null = null;
@@ -22,7 +22,7 @@ export function ThemeBar({ locale }: { locale: Locale }) {
     } catch {
       saved = null;
     }
-    const next: Theme = isTheme(saved ?? undefined) ? (saved as Theme) : "green";
+    const next: Theme = isTheme(saved ?? undefined) ? (saved as Theme) : "violet";
     document.documentElement.dataset.theme = next;
     setTheme(next);
   }, []);

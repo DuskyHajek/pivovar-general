@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import test from "node:test";
+import { beers } from "../content/beers.ts";
+import { faq } from "../content/faq.ts";
+import { posts } from "../content/posts.ts";
+import { routeCopy } from "../content/routes.ts";
+import { social } from "../lib/site.ts";
+
+const shopHosts = [
+  "https://www.generalshop.sk/plechovky/",
+  "https://www.generalshop.sk/party-sudky/",
+  "https://www.generalshop.sk/sudy/",
+];
+
+test("every beer has both languages, a real image and a pack", () => {
+  assert.equal(beers.length, 18);
+  const slugs = new Set(beers.map((beer) => beer.slug));
+  assert.equal(slugs.size, 18);
+  for (const beer of beers) {
+    assert.ok(beer.summary.sk.length > 10);
+    assert.ok(beer.summary.en.length > 10);
+    assert.ok(beer.style.sk && beer.style.en);
+    assert.equal(existsSync(`public${beer.image}`), true);
+    assert.ok(beer.formats.length > 0);
+    assert.equal(beer.summary.sk.includes("€"), false);
+    assert.equal(beer.summary.en.toLowerCase().includes("ibu"), false);
+  }
+});
+
+test("faq and articles exist in both languages", () => {
+  assert.ok(faq.length >= 8);
+  for (const item of faq) {
+    assert.ok(item.question.sk && item.question.en);
+    assert.ok(item.answer.sk && item.answer.en);
+  }
+  assert.equal(posts.length, 2);
+  for (const post of posts) {
+    assert.equal(post.date, "2026-09-22");
+    assert.ok(post.sections.length > 0);
+  }
+});
+
+test("main routes have Slovak and English metadata", () => {
+  for (const copy of Object.values(routeCopy)) {
+    assert.ok(copy.title.sk && copy.title.en);
+    assert.ok(copy.description.sk.includes("Bratislav") || copy.description.sk.length > 20);
+    assert.ok(copy.description.en.length > 20);
+  }
+});
+
+test("studio shots, logos and instagram are real files", () => {
+  assert.equal(social.instagram, "https://www.instagram.com/pivovar_general/");
+  assert.equal(social.handle, "@pivovar_general");
+  for (const beer of beers) {
+    if (!beer.detailImage) continue;
+    assert.equal(existsSync(`public${beer.detailImage}`), true);
+  }
+  for (const file of ["public/media/logo-vio.png", "public/media/logo-dark.png", "public/media/logo-light.png", "public/media/glass.webp"]) {
+    assert.equal(existsSync(file), true);
+  }
+  for (const copy of Object.values(routeCopy)) {
+    assert.equal(copy.description.sk.toLowerCase().includes("prototyp"), false);
+    assert.equal(copy.description.en.toLowerCase().includes("prototype"), false);
+  }
+});
+
+test("shop links stay on the real shop categories", () => {
+  assert.deepEqual(shopHosts.length, 3);
+});

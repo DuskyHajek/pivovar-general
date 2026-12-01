@@ -1,0 +1,118 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { BeerCard, ShopLinks } from "@/components/BeerCard";
+import { JsonLd } from "@/components/SiteFrame";
+import { beers, getBeer } from "@/content/beers";
+import { ui } from "@/content/ui";
+import type { BeerFamily, Locale } from "@/content/types";
+import { productSchema } from "@/lib/seo";
+import { locPath, t } from "@/lib/site";
+
+const order: BeerFamily[] = ["lager", "hop", "sour", "none", "special"];
+
+export function BeersView({ locale }: { locale: Locale }) {
+  const sk = locale === "sk";
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12">
+      <p className="text-xs uppercase tracking-[0.2em] text-brand">Bratislava</p>
+      <h1 className="mt-2 font-display text-5xl leading-none tracking-wide sm:text-6xl">{sk ? "Naše pivá." : "Our beers."}</h1>
+      <p className="mt-4 max-w-2xl">
+        {sk
+          ? "Každé pivo má vlastnú stránku. Pri ňom je len to, čo pivovar zverejnil: štýl, stupne, alkohol a balenie. Cena je v e-shope."
+          : "Each beer has its own page. It shows only what the brewery has published: style, gravity, alcohol and pack. The price lives in the shop."}
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3 text-sm">
+        {order.map((family) => (
+          <a key={family} href={`#${family}`} className="border border-line px-3 py-1">
+            {t(ui.families[family], locale)}
+          </a>
+        ))}
+      </div>
+      {order.map((family) => {
+        const group = beers.filter((beer) => beer.family === family);
+        if (group.length === 0) return null;
+        return (
+          <section key={family} id={family} className="mt-12 scroll-mt-40">
+            <h2 className="font-display text-4xl">{t(ui.families[family], locale)}</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map((beer) => (
+                <BeerCard key={beer.slug} beer={beer} locale={locale} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+export function BeerView({ locale, slug }: { locale: Locale; slug: string }) {
+  const beer = getBeer(slug);
+  if (!beer) notFound();
+  const schema = productSchema(locale, slug);
+  const related = beers.filter((item) => item.family === beer.family && item.slug !== beer.slug).slice(0, 3);
+  const sk = locale === "sk";
+
+  return (
+    <article className="mx-auto max-w-6xl px-4 py-12">
+      {schema ? <JsonLd data={schema} /> : null}
+      <p className="text-xs uppercase tracking-[0.2em] text-brand">{t(beer.style, locale)}</p>
+      <div className="mt-4 grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr]">
+        <div className={beer.detailImage ? "lift self-start bg-foam" : "lift self-start bg-[#efe4d2]"}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={beer.detailImage ?? beer.image}
+            alt={beer.name}
+            className={beer.detailImage ? "mx-auto max-h-[520px] w-full object-contain" : "mx-auto max-h-[520px] w-full object-contain p-6"}
+          />
+        </div>
+        <div>
+          <h1 className="font-display text-4xl leading-none tracking-wide sm:text-6xl md:text-7xl">{beer.name}</h1>
+          <p className="mt-4 text-lg">{t(beer.summary, locale)}</p>
+          <dl className="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
+            <div>
+              <dt className="text-muted">{t(ui.style, locale)}</dt>
+              <dd>{t(beer.style, locale)}</dd>
+            </div>
+            {beer.plato ? (
+              <div>
+                <dt className="text-muted">{t(ui.plato, locale)}</dt>
+                <dd>{beer.plato}</dd>
+              </div>
+            ) : null}
+            {beer.abv ? (
+              <div>
+                <dt className="text-muted">{t(ui.abv, locale)}</dt>
+                <dd>{t(beer.abv, locale)}</dd>
+              </div>
+            ) : null}
+          </dl>
+          <h2 className="mt-8 font-display text-3xl">{t(ui.packs, locale)}</h2>
+          <div className="mt-3">
+            <ShopLinks beer={beer} locale={locale} />
+          </div>
+          <p className="mt-4 text-sm text-muted">
+            {sk
+              ? "Chuťový profil a IBU pivovar na webe zatiaľ neuvádza. Cenu a sklad nájdete v e-shope."
+              : "The brewery has not published a tasting note or IBU for this beer yet. Price and stock are in the shop."}
+          </p>
+        </div>
+      </div>
+      {related.length > 0 ? (
+        <section className="mt-16">
+          <h2 className="font-display text-4xl">{t(ui.related, locale)}</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            {related.map((item) => (
+              <BeerCard key={item.slug} beer={item} locale={locale} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+      <p className="mt-8">
+        <Link href={locPath(locale, "/piva")} className="text-sm underline">
+          {t(ui.allBeers, locale)}
+        </Link>
+      </p>
+    </article>
+  );
+}

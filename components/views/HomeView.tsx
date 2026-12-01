@@ -24,22 +24,26 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={localBusiness()} />
-      <section className="hero relative overflow-hidden bg-paper">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/flight.webp" alt="" className="hero-flight absolute inset-0 h-full w-full object-cover object-[center_30%]" />
-        <div className="hero-scrim absolute inset-0" />
-        <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-4 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24">
-          <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-brand">
+      <section className="bg-paper">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[0.9fr_1.1fr] md:py-16">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/hero-city.jpg"
+            alt={sk ? "Ilustrácia Bratislavy s pivovarom, hradom a lietadlom" : "Illustration of Bratislava with the brewery, the castle and a plane"}
+            className="lift order-1 aspect-[4/3] w-full object-cover md:order-2 md:aspect-[5/4]"
+            style={{ objectPosition: "100% 42%" }}
+          />
+          <div className="order-2 md:order-1">
+            <p className="text-xs uppercase tracking-[0.22em] text-brand">
               {place.city} · {place.street}
             </p>
-            <h1 className="mt-4 font-display text-5xl leading-[0.9] tracking-wide sm:text-7xl md:text-8xl">
+            <h1 className="mt-3 font-display text-5xl leading-[0.92] sm:text-6xl md:text-7xl">
               {sk ? "Pivo, ktoré letí." : "Beer that flies."}
-              <span className="mt-3 block text-3xl font-medium tracking-normal opacity-80 sm:text-4xl">
+              <span className="mt-3 block text-2xl font-medium tracking-normal text-muted sm:text-3xl">
                 {sk ? "Remeselný pivovar z Bratislavy." : "A craft brewery from Bratislava."}
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg opacity-80">
+            <p className="mt-5 max-w-xl text-lg">
               {sk
                 ? "Ležiaky, IPA aj kyseláče z Magnetovej. Predajňa je otvorená cez týždeň, sudy idú do podnikov, plechovky cez e-shop."
                 : "Lagers, IPAs and sours from Magnetová. The shop is open on weekdays, kegs go to venues, cans go through the online shop."}
@@ -48,44 +52,40 @@ export function HomeView({ locale }: { locale: Locale }) {
               <a href={shop.home} className="lift bg-signal px-5 py-3 text-sm font-medium text-on-signal">
                 {t(ui.shop, locale)}
               </a>
-              <Link href={locPath(locale, "/piva")} className="lift border border-current/40 px-5 py-3 text-sm">
+              <Link href={locPath(locale, "/piva")} className="lift border border-line px-5 py-3 text-sm">
                 {t(ui.beers, locale)}
               </Link>
             </div>
           </div>
-          <div className="hero-can-wrap">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/media/citra-can.webp" alt={sk ? "Plechovka Citra 12°" : "Citra 12° can"} className="mx-auto max-h-[460px] w-auto" />
-          </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-12 md:grid-cols-3">
-        <a href={shop.home} className="lift flex flex-col bg-signal p-6 text-on-signal">
-          <p className="text-xs uppercase tracking-[0.18em] opacity-80">{t(ui.shop, locale)}</p>
-          <h2 className="mt-2 font-display text-4xl">{sk ? "Objednajte si pohodlne." : "Order it without the trip."}</h2>
-          <p className="mt-3 text-sm opacity-90">
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 pb-12 md:grid-cols-3">
+        <a href={shop.home} className="lift flex flex-col border border-line bg-foam p-6">
+          <p className="text-xs uppercase tracking-[0.18em] text-brand">{t(ui.shop, locale)}</p>
+          <h2 className="mt-3 font-display text-3xl">{sk ? "Objednajte si pohodlne." : "Order it without the trip."}</h2>
+          <p className="mt-3 flex-1 text-sm">
             {sk ? "Plechovky, party súdky a sudy, aj s aktuálnou cenou." : "Cans, party kegs and kegs, with the current price."}
           </p>
+          <span className="mt-5 text-sm text-brand">{sk ? "Otvoriť e-shop" : "Open the shop"}</span>
         </a>
-        <div className="lift border border-line bg-foam p-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/glass.webp" alt={sk ? "Pohár General Pivo" : "General Pivo glass"} className="mx-auto h-36 w-auto" />
-          <h2 className="mt-4 font-display text-4xl">{sk ? "Predajňa" : "The shop"}</h2>
-          <p className="mt-2 text-sm">
+        <a href={place.map} className="lift flex flex-col border border-line bg-foam p-6">
+          <p className="text-xs uppercase tracking-[0.18em] text-brand">{sk ? "Predajňa" : "The shop"}</p>
+          <h2 className="mt-3 font-display text-3xl">{sk ? "Príďte na Magnetovú." : "Come to Magnetová."}</h2>
+          <p className="mt-3 flex-1 text-sm">
             {place.street}, {place.postalCode} {place.city}
+            <br />
+            {t(place.hours, locale)}
           </p>
-          <p className="text-sm">{t(place.hours, locale)}</p>
-          <a className="mt-3 inline-block text-sm text-brand" href={place.map}>
-            {t(ui.map, locale)}
-          </a>
-        </div>
-        <a href={wholesaleMail(locale)} className="lift block border border-line bg-foam p-6">
+          <span className="mt-5 text-sm text-brand">{t(ui.map, locale)}</span>
+        </a>
+        <a href={wholesaleMail(locale)} className="lift flex flex-col border border-line bg-foam p-6">
           <p className="text-xs uppercase tracking-[0.18em] text-brand">{sk ? "Podnik" : "A venue"}</p>
-          <h2 className="mt-2 font-display text-4xl">{sk ? "General na čap." : "General on tap."}</h2>
-          <p className="mt-3 text-sm">
+          <h2 className="mt-3 font-display text-3xl">{sk ? "General na čap." : "General on tap."}</h2>
+          <p className="mt-3 flex-1 text-sm">
             {sk ? "Bary, reštaurácie aj pivotéky. Prvý krok je správa Tomášovi." : "Bars, restaurants and bottle shops. The first step is a note to Tomáš."}
           </p>
+          <span className="mt-5 text-sm text-brand">{sk ? "Napísať Tomášovi" : "Email Tomáš"}</span>
         </a>
       </section>
 

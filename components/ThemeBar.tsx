@@ -38,14 +38,14 @@ export function ThemeBar({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-1.5 bg-black px-3 py-2 text-xs text-white">
-      <span className="uppercase tracking-[0.14em] text-white/60">{t(ui.look, locale)}</span>
+    <div className="flex flex-wrap items-center justify-center gap-1 border-b border-rule bg-header px-3 py-1.5 text-xs text-on-header">
+      <span className="px-1 opacity-50">{t(ui.look, locale)}</span>
       {themes.map((id) => (
         <button
           key={id}
           type="button"
           onClick={() => choose(id)}
-          className={theme === id ? "min-h-9 bg-white px-2.5 text-black" : "min-h-9 px-2.5 text-white/80 hover:text-white"}
+          className={theme === id ? "min-h-8 px-2 text-mark underline decoration-2 underline-offset-4" : "min-h-8 px-2 opacity-70 hover:opacity-100"}
           aria-pressed={theme === id}
         >
           {t(ui.themes[id], locale)}

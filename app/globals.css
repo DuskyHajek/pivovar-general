@@ -108,56 +108,13 @@ html:not([data-age="ok"]) body {
   padding-bottom: 6rem;
 }
 
-.logo-vio,
 .logo-dark,
 .logo-light {
   display: none;
 }
 
-html[data-theme="original"] .logo-vio,
+html[data-theme="original"] .logo-dark,
 html[data-theme="green"] .logo-light,
 html[data-theme="night"] .logo-light {
   display: block;
-}
-
-.hero-flight,
-.hero-scrim {
-  display: none;
-}
-
-html[data-theme="green"] .hero,
-html[data-theme="night"] .hero {
-  min-height: 70vh;
-  color: var(--pg-on-header);
-}
-
-html[data-theme="green"] .hero-flight,
-html[data-theme="night"] .hero-flight,
-html[data-theme="green"] .hero-scrim,
-html[data-theme="night"] .hero-scrim {
-  display: block;
-}
-
-html[data-theme="green"] .hero-can-wrap,
-html[data-theme="night"] .hero-can-wrap {
-  display: none;
-}
-
-html[data-theme="green"] .hero-scrim {
-  background: linear-gradient(180deg, rgb(20 17 14 / 0.88) 0%, rgb(20 17 14 / 0.72) 100%);
-}
-
-@media (min-width: 768px) {
-  html[data-theme="green"] .hero-scrim {
-    background: linear-gradient(90deg, rgb(20 17 14 / 0.9) 0%, rgb(20 17 14 / 0.55) 58%, rgb(20 17 14 / 0.2) 100%);
-  }
-}
-
-html[data-theme="night"] .hero-scrim {
-  background: linear-gradient(90deg, rgb(16 14 12 / 0.94) 0%, rgb(16 14 12 / 0.78) 100%);
-}
-
-html[data-theme="green"] .hero .text-brand,
-html[data-theme="night"] .hero .text-brand {
-  color: var(--pg-mark);
 }

@@ -47,7 +47,7 @@ export const ui = {
     green: { sk: "Zelená", en: "Green" },
     night: { sk: "Nočný let", en: "Night flight" },
   },
-  instagram: { sk: "Teraz vo varni", en: "In the brewhouse now" },
+  instagram: { sk: "Na Instagrame", en: "On Instagram" },
   homeKicker: { sk: "Bratislava", en: "Bratislava" },
   families: {
     lager: { sk: "Ležiaky", en: "Lagers" },

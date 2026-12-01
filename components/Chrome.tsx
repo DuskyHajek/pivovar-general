@@ -7,8 +7,6 @@ function Logo() {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/media/logo-vio.png" alt="Pivovar General" className="logo-vio h-12 w-auto sm:h-16" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/media/logo-light.png" alt="Pivovar General" className="logo-light h-12 w-auto sm:h-16" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/media/logo-dark.png" alt="Pivovar General" className="logo-dark h-12 w-auto sm:h-16" />

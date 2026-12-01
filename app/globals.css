@@ -126,13 +126,20 @@ html:not([data-age="ok"]) body {
   padding-bottom: 6rem;
 }
 
-.logo-dark,
-.logo-light {
+[data-logo-surface] .logo-dark,
+[data-logo-surface] .logo-light {
   display: none;
 }
 
-html[data-theme="original"] .logo-dark,
-html[data-theme="green"] .logo-light,
-html[data-theme="night"] .logo-light {
+html[data-theme="original"] [data-logo-surface="header"] .logo-dark,
+html[data-theme="green"] [data-logo-surface="header"] .logo-light,
+html[data-theme="night"] [data-logo-surface="header"] .logo-light {
   display: block;
 }
+
+html[data-theme="green"] [data-logo-surface="paper"] .logo-dark,
+html[data-theme="original"] [data-logo-surface="paper"] .logo-dark,
+html[data-theme="night"] [data-logo-surface="paper"] .logo-light {
+  display: block;
+}
+

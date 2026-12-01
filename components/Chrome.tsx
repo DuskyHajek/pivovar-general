@@ -4,18 +4,8 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { nav, ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
+import { Logo } from "@/components/BrandMark";
 import { locPath, otherLocale, place, shop, social, t } from "@/lib/site";
-
-function Logo() {
-  return (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/media/logo-light.png" alt="Pivovar General" className="logo-light h-10 w-auto sm:h-16" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/media/logo-dark.png" alt="Pivovar General" className="logo-dark h-10 w-auto sm:h-16" />
-    </>
-  );
-}
 
 function isCurrent(href: string, path: string) {
   if (href === "/") return path === "/";

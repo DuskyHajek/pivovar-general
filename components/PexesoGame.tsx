@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Plane } from "@/components/BrandMark";
 import { beers, pexesoSlugs } from "@/content/beers";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
@@ -118,9 +119,7 @@ export function PexesoGame({ locale }: { locale: Locale }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={card.image} alt="" className="h-full w-full bg-[#efe4d2] object-contain" />
               ) : (
-                <span aria-hidden="true" className="font-display text-2xl text-on-header">
-                  G
-                </span>
+                <Plane className="h-8 w-12 text-on-header sm:h-9 sm:w-14" />
               )}
             </button>
           );

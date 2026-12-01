@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Plane } from "@/components/BrandMark";
 import { BeerCard } from "@/components/BeerCard";
 import { JsonLd } from "@/components/SiteFrame";
 import { beers } from "@/content/beers";
@@ -36,6 +37,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             style={{ objectPosition: "100% 42%" }}
           />
           <div className="order-2 md:order-1">
+            <Plane className="mb-3 h-7 w-10 -rotate-6 text-brand" />
             <p className="text-xs uppercase tracking-[0.22em] text-brand">
               {place.city} · {place.street}
             </p>
@@ -150,7 +152,8 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/tanks.webp" alt={sk ? "Tanky v pivovare General v Bratislave" : "Tanks at Pivovar General in Bratislava"} className="pop lift w-full" />
-          <div>
+          <div className="relative">
+            <Plane ghost className="pointer-events-none absolute -right-2 top-0 hidden h-40 w-60 md:block lg:h-48 lg:w-72" />
             <p className="text-xs uppercase tracking-[0.2em] text-brand">{sk ? "Mesto a ľudia" : "The city and the people"}</p>
             <h2 className="mt-2 font-display text-4xl leading-none tracking-wide sm:text-5xl">
               {sk ? "Od otcovho domáceho varenia po pivovar na Magnetovej." : "From a father’s homebrew to a brewery on Magnetová."}

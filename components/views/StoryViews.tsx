@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/BrandMark";
 import { KegRange } from "@/components/KegRange";
 import { NextStop } from "@/components/NextStop";
 import { JsonLd } from "@/components/SiteFrame";
@@ -56,6 +57,9 @@ export function AboutView({ locale }: { locale: Locale }) {
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/media/vycap.webp" alt={sk ? "Práca vo varni pivovaru General" : "Work in the Pivovar General brewhouse"} className="pop w-full" />
+      </div>
+      <div className="mt-12 flex justify-center">
+        <Logo surface="paper" />
       </div>
       <ol className="mt-12 grid gap-4 sm:grid-cols-4">
         {steps.map((step) => (

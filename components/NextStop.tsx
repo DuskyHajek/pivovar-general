@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Plane } from "@/components/BrandMark";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { locPath, t } from "@/lib/site";
@@ -14,7 +15,10 @@ export function NextStop({
 
   return (
     <nav aria-label={t(ui.nextStop, locale)} className="mt-10 border-t border-line pt-6">
-      <p className="text-xs uppercase tracking-[0.18em] text-brand">{t(ui.nextStop, locale)}</p>
+      <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-brand">
+        <Plane className="h-4 w-6 shrink-0" />
+        {t(ui.nextStop, locale)}
+      </p>
       <ul className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         {links.map((link) => (
           <li key={link.href + link.label}>

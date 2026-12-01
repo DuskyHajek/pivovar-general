@@ -1,4 +1,6 @@
-import type { Beer, BeerFormat, Copy } from "./types";
+import type { Beer, BeerFamily, BeerFormat, Copy } from "./types";
+
+export const familyOrder: BeerFamily[] = ["lager", "hop", "sour", "none", "special"];
 
 const can: BeerFormat = {
   kind: "can",

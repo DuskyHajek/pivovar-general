@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { NextStop } from "@/components/NextStop";
 import { JsonLd } from "@/components/SiteFrame";
 import { getPost, posts } from "@/content/posts";
+import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { articleSchema } from "@/lib/seo";
 import { formatDate, locPath, place, t } from "@/lib/site";
@@ -16,7 +18,7 @@ export function BlogView({ locale }: { locale: Locale }) {
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {posts.map((post) => (
-          <Link key={post.slug} href={locPath(locale, `/blog/${post.slug}`)} className="lift overflow-hidden border border-line bg-foam">
+          <Link key={post.slug} href={locPath(locale, `/blog/${post.slug}`)} className="lift block overflow-hidden border border-line bg-foam">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={post.image} alt="" className="h-56 w-full object-cover" />
             <div className="p-5">
@@ -29,6 +31,17 @@ export function BlogView({ locale }: { locale: Locale }) {
       </div>
     </div>
   );
+}
+
+function journalStops(slug: string, locale: Locale) {
+  const sk = locale === "sk";
+  if (slug === "leziak-alebo-ipa") {
+    return [
+      { href: "/piva#lager", label: sk ? "Ležiaky — Grunt a Citra" : "Lagers — Grunt and Citra" },
+      { href: "/piva#hop", label: sk ? "Chmeľ a IPA — Patriot" : "Hops and IPA — Patriot" },
+    ];
+  }
+  return [{ href: "/piva", label: t(ui.allBeers, locale) }];
 }
 
 export function PostView({ locale, slug }: { locale: Locale; slug: string }) {
@@ -53,11 +66,7 @@ export function PostView({ locale, slug }: { locale: Locale; slug: string }) {
           ))}
         </section>
       ))}
-      <p className="mt-10">
-        <Link href={locPath(locale, "/piva")} className="underline">
-          {locale === "sk" ? "Ochutnajte pivá General" : "Taste the General beers"}
-        </Link>
-      </p>
+      <NextStop locale={locale} links={journalStops(slug, locale)} />
     </article>
   );
 }

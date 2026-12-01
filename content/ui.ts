@@ -1,6 +1,7 @@
 import type { Copy } from "./types";
 
 export const nav: { href: string; label: Copy }[] = [
+  { href: "/", label: { sk: "Domov", en: "Home" } },
   { href: "/piva", label: { sk: "Pivá", en: "Beers" } },
   { href: "/o-nas", label: { sk: "O nás", en: "About" } },
   { href: "/velkoobchod", label: { sk: "Veľkoobchod", en: "Wholesale" } },
@@ -41,7 +42,18 @@ export const ui = {
     en: "Drink alcohol in moderation. It is for people aged 18 and over.",
   },
   language: { sk: "English", en: "Slovenčina" },
+  menu: { sk: "Menu", en: "Menu" },
+  close: { sk: "Zavrieť", en: "Close" },
+  mainMenu: { sk: "Hlavné menu", en: "Main menu" },
   look: { sk: "Vzhľad", en: "Look" },
+  nextStop: { sk: "Ďalej", en: "Next stop" },
+  pickup: {
+    sk: "Vyzdvihnúť môžete aj v predajni na Magnetovej 13.",
+    en: "You can also pick it up at the shop on Magnetová 13.",
+  },
+  kegList: { sk: "Sudy v ponuke", en: "Kegs in the range" },
+  lagerOrIpa: { sk: "Ležiak alebo IPA", en: "Lager or IPA" },
+  familiesNav: { sk: "Skupiny pív", en: "Beer groups" },
   themes: {
     original: { sk: "Pôvodná", en: "Original" },
     green: { sk: "Zelená", en: "Green" },
@@ -55,5 +67,27 @@ export const ui = {
     sour: { sk: "Kyseláče", en: "Sours" },
     none: { sk: "Nealko", en: "No alcohol" },
     special: { sk: "Špeciály", en: "Specials" },
+  },
+  familyLead: {
+    lager: {
+      sk: "Spodne kvasené pivá. Čistý sladový základ a vyvážená horkosť.",
+      en: "Bottom-fermented beers. A clean malt base and a balanced bitterness.",
+    },
+    hop: {
+      sk: "Vrchne kvasené pivá, v ktorých vedie chmeľ.",
+      en: "Top-fermented beers, with hops in the lead.",
+    },
+    sour: {
+      sk: "Kyslé a ovocné pivá.",
+      en: "Sour and fruited beers.",
+    },
+    none: {
+      sk: "Pivá s alkoholom do 0,5 %, v ponuke označené ako nealko.",
+      en: "Beers at or under 0.5% alcohol, marked as no-alcohol.",
+    },
+    special: {
+      sk: "Várky mimo bežných radov.",
+      en: "Batches outside the regular ranges.",
+    },
   },
 } as const;

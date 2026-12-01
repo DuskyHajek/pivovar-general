@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { beers } from "../content/beers.ts";
+import { beers, familyOrder } from "../content/beers.ts";
 import { faq } from "../content/faq.ts";
 import { posts } from "../content/posts.ts";
 import { routeCopy } from "../content/routes.ts";
-import { social } from "../lib/site.ts";
+import { nav } from "../content/ui.ts";
+import { locPath, social } from "../lib/site.ts";
 
 const shopHosts = [
   "https://www.generalshop.sk/plechovky/",
@@ -67,4 +68,18 @@ test("studio shots, logos and instagram are real files", () => {
 
 test("shop links stay on the real shop categories", () => {
   assert.deepEqual(shopHosts.length, 3);
+});
+
+test("main menu lists every public section in both languages", () => {
+  assert.deepEqual(
+    nav.map((item) => item.href),
+    ["/", "/piva", "/o-nas", "/velkoobchod", "/blog", "/faq", "/kontakt"],
+  );
+  for (const item of nav) {
+    assert.ok(item.label.sk.length > 1);
+    assert.ok(item.label.en.length > 1);
+  }
+  assert.equal(locPath("sk", "/piva#none"), "/piva#none");
+  assert.equal(locPath("en", "/piva#none"), "/en/piva#none");
+  assert.deepEqual(familyOrder, ["lager", "hop", "sour", "none", "special"]);
 });

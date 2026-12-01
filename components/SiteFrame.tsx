@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { AgeNotice } from "@/components/AgeNotice";
 import { Footer, Header } from "@/components/Chrome";
-import { ThemeBar } from "@/components/ThemeBar";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { t } from "@/lib/site";
@@ -31,13 +30,12 @@ export function SiteFrame({
         {t(ui.skip, locale)}
       </Link>
       <div className="sticky top-0 z-40">
-        <ThemeBar locale={locale} />
         <Header locale={locale} path={path} />
       </div>
       <main id="obsah" lang={locale} className="flex-1">
         {children}
       </main>
-      <Footer locale={locale} />
+      <Footer locale={locale} path={path} />
       <AgeNotice locale={locale} />
     </>
   );

@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { KegRange } from "@/components/KegRange";
+import { NextStop } from "@/components/NextStop";
 import { JsonLd } from "@/components/SiteFrame";
+import { VisitPanel } from "@/components/VisitPanel";
 import { faq } from "@/content/faq";
+import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { localBusiness } from "@/lib/seo";
 import { locPath, place, shop, social, t, wholesaleMail } from "@/lib/site";
@@ -9,16 +13,16 @@ export function AboutView({ locale }: { locale: Locale }) {
   const sk = locale === "sk";
   const steps = sk
     ? [
-        ["2016", "Prvé plány pivovaru."],
-        ["2018", "Prvé várky a testovacia prevádzka."],
-        ["2021", "Pivo v plechovkách."],
-        ["2025", "Varenie nealkoholických pív."],
+        { year: "2016", text: "Prvé plány pivovaru.", href: "" },
+        { year: "2018", text: "Prvé várky a testovacia prevádzka.", href: "" },
+        { year: "2021", text: "Pivo v plechovkách.", href: "/piva" },
+        { year: "2025", text: "Varenie nealkoholických pív.", href: "/piva#none" },
       ]
     : [
-        ["2016", "The first plans for the brewery."],
-        ["2018", "The first batches and a trial run."],
-        ["2021", "Beer in cans."],
-        ["2025", "Brewing non-alcoholic beers."],
+        { year: "2016", text: "The first plans for the brewery.", href: "" },
+        { year: "2018", text: "The first batches and a trial run.", href: "" },
+        { year: "2021", text: "Beer in cans.", href: "/piva" },
+        { year: "2025", text: "Brewing non-alcoholic beers.", href: "/piva#none" },
       ];
 
   return (
@@ -54,10 +58,19 @@ export function AboutView({ locale }: { locale: Locale }) {
         <img src="/media/vycap.webp" alt={sk ? "Práca vo varni pivovaru General" : "Work in the Pivovar General brewhouse"} className="w-full" />
       </div>
       <ol className="mt-12 grid gap-4 sm:grid-cols-4">
-        {steps.map(([year, text]) => (
-          <li key={year} className="border-t-2 border-brand pt-3">
-            <p className="font-display text-4xl">{year}</p>
-            <p className="mt-2 text-sm">{text}</p>
+        {steps.map((step) => (
+          <li key={step.year} className="border-t-2 border-brand pt-3">
+            {step.href ? (
+              <Link href={locPath(locale, step.href)} className="block min-h-11 hover:text-brand">
+                <p className="font-display text-4xl underline decoration-brand">{step.year}</p>
+                <p className="mt-2 text-sm">{step.text}</p>
+              </Link>
+            ) : (
+              <>
+                <p className="font-display text-4xl">{step.year}</p>
+                <p className="mt-2 text-sm">{step.text}</p>
+              </>
+            )}
           </li>
         ))}
       </ol>
@@ -82,6 +95,13 @@ export function AboutView({ locale }: { locale: Locale }) {
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/media/lauter.webp" alt={sk ? "Scedzovanie v pivovare General" : "Lautering at Pivovar General"} className="mt-10 w-full" />
+      <NextStop
+        locale={locale}
+        links={[
+          { href: "/piva", label: t(ui.allBeers, locale) },
+          { href: "/kontakt", label: sk ? "Predajňa na Magnetovej" : "The shop on Magnetová" },
+        ]}
+      />
     </article>
   );
 }
@@ -97,6 +117,7 @@ export function ContactView({ locale }: { locale: Locale }) {
           ? "Či vyberáte pivo na doma, hľadáte partnera pre podnik alebo máte otázku, ozvite sa. Predajňa je na Magnetovej, faktúry idú na Lidickú."
           : "Whether you are buying beer for home, looking for a partner for your venue, or you have a question, get in touch. The shop is on Magnetová. Invoices go to Lidická."}
       </p>
+      <VisitPanel locale={locale} layout="feature" />
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         <section className="lift border border-line bg-foam p-5">
           <h2 className="font-display text-3xl">{sk ? "Predajňa" : "Shop"}</h2>
@@ -212,11 +233,12 @@ export function WholesaleView({ locale }: { locale: Locale }) {
               ? "Na výčap idú KEG sudy, podľa piva aj 15 a 30 litrov. Do predaja plechovky, klasické aj nealkoholické."
               : "Draught means kegs, including 15 and 30 litres where that beer is offered that way. Packaged sales mean cans, classic and non-alcoholic."}
           </p>
-          <a className="text-sm underline" href={shop.keg}>
+          <a className="inline-flex min-h-11 items-center text-sm underline" href={shop.keg}>
             {sk ? "Sudy v e-shope" : "Kegs in the shop"}
           </a>
         </div>
       </div>
+      <KegRange locale={locale} />
     </article>
   );
 }

@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { BeerCard, ShopLinks } from "@/components/BeerCard";
+import { FamilyBar } from "@/components/FamilyBar";
+import { NextStop } from "@/components/NextStop";
 import { JsonLd } from "@/components/SiteFrame";
-import { beers, getBeer } from "@/content/beers";
+import { VisitPanel } from "@/components/VisitPanel";
+import { beers, familyOrder, getBeer } from "@/content/beers";
 import { ui } from "@/content/ui";
-import type { BeerFamily, Locale } from "@/content/types";
+import type { Locale } from "@/content/types";
 import { productSchema } from "@/lib/seo";
-import { locPath, t } from "@/lib/site";
-
-const order: BeerFamily[] = ["lager", "hop", "sour", "none", "special"];
+import { t } from "@/lib/site";
 
 export function BeersView({ locale }: { locale: Locale }) {
   const sk = locale === "sk";
@@ -21,19 +21,16 @@ export function BeersView({ locale }: { locale: Locale }) {
           ? "Každé pivo má vlastnú stránku. Pri ňom je len to, čo pivovar zverejnil: štýl, stupne, alkohol a balenie. Cena je v e-shope."
           : "Each beer has its own page. It shows only what the brewery has published: style, gravity, alcohol and pack. The price lives in the shop."}
       </p>
-      <div className="mt-6 flex flex-wrap gap-3 text-sm">
-        {order.map((family) => (
-          <a key={family} href={`#${family}`} className="border border-line px-3 py-1">
-            {t(ui.families[family], locale)}
-          </a>
-        ))}
+      <div className="sticky top-16 z-30 mt-8 sm:top-[5.5rem]">
+        <FamilyBar locale={locale} />
       </div>
-      {order.map((family) => {
+      {familyOrder.map((family) => {
         const group = beers.filter((beer) => beer.family === family);
         if (group.length === 0) return null;
         return (
           <section key={family} id={family} className="mt-12 scroll-mt-40">
             <h2 className="font-display text-4xl">{t(ui.families[family], locale)}</h2>
+            <p className="mt-2 max-w-2xl text-sm">{t(ui.familyLead[family], locale)}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {group.map((beer) => (
                 <BeerCard key={beer.slug} beer={beer} locale={locale} />
@@ -52,6 +49,12 @@ export function BeerView({ locale, slug }: { locale: Locale; slug: string }) {
   const schema = productSchema(locale, slug);
   const related = beers.filter((item) => item.family === beer.family && item.slug !== beer.slug).slice(0, 3);
   const sk = locale === "sk";
+  const hasKeg = beer.formats.some((format) => format.kind === "keg");
+  const stops = [
+    ...(beer.family === "lager" || beer.family === "hop" ? [{ href: "/blog/leziak-alebo-ipa", label: t(ui.lagerOrIpa, locale) }] : []),
+    ...(hasKeg ? [{ href: "/velkoobchod", label: t(ui.wholesale, locale) }] : []),
+    { href: "/piva", label: t(ui.allBeers, locale) },
+  ];
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-12">
@@ -69,21 +72,21 @@ export function BeerView({ locale, slug }: { locale: Locale; slug: string }) {
         <div>
           <h1 className="font-display text-4xl leading-none tracking-wide sm:text-6xl md:text-7xl">{beer.name}</h1>
           <p className="mt-4 text-lg">{t(beer.summary, locale)}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
+          <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
             <div>
-              <dt className="text-muted">{t(ui.style, locale)}</dt>
-              <dd>{t(beer.style, locale)}</dd>
+              <dt className="text-xs uppercase tracking-[0.14em] text-muted">{t(ui.style, locale)}</dt>
+              <dd className="mt-1">{t(beer.style, locale)}</dd>
             </div>
             {beer.plato ? (
               <div>
-                <dt className="text-muted">{t(ui.plato, locale)}</dt>
-                <dd>{beer.plato}</dd>
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted">{t(ui.plato, locale)}</dt>
+                <dd className="mt-1 font-display text-3xl leading-none">{beer.plato}</dd>
               </div>
             ) : null}
             {beer.abv ? (
               <div>
-                <dt className="text-muted">{t(ui.abv, locale)}</dt>
-                <dd>{t(beer.abv, locale)}</dd>
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted">{t(ui.abv, locale)}</dt>
+                <dd className="mt-1 font-display text-3xl leading-none">{t(beer.abv, locale)}</dd>
               </div>
             ) : null}
           </dl>
@@ -91,6 +94,7 @@ export function BeerView({ locale, slug }: { locale: Locale; slug: string }) {
           <div className="mt-3">
             <ShopLinks beer={beer} locale={locale} />
           </div>
+          <VisitPanel locale={locale} layout="line" />
           <p className="mt-4 text-sm text-muted">
             {sk
               ? "Chuťový profil a IBU pivovar na webe zatiaľ neuvádza. Cenu a sklad nájdete v e-shope."
@@ -108,11 +112,7 @@ export function BeerView({ locale, slug }: { locale: Locale; slug: string }) {
           </div>
         </section>
       ) : null}
-      <p className="mt-8">
-        <Link href={locPath(locale, "/piva")} className="text-sm underline">
-          {t(ui.allBeers, locale)}
-        </Link>
-      </p>
+      <NextStop locale={locale} links={stops} />
     </article>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BeerCard } from "@/components/BeerCard";
 import { JsonLd } from "@/components/SiteFrame";
+import { VisitPanel } from "@/components/VisitPanel";
 import { beers } from "@/content/beers";
 import { posts } from "@/content/posts";
 import { ui } from "@/content/ui";
@@ -69,16 +70,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </p>
           <span className="mt-5 text-sm text-brand">{sk ? "Otvoriť e-shop" : "Open the shop"}</span>
         </a>
-        <a href={place.map} className="lift flex flex-col border border-line bg-foam p-6">
-          <p className="text-xs uppercase tracking-[0.18em] text-brand">{sk ? "Predajňa" : "The shop"}</p>
-          <h2 className="mt-3 font-display text-3xl">{sk ? "Príďte na Magnetovú." : "Come to Magnetová."}</h2>
-          <p className="mt-3 flex-1 text-sm">
-            {place.street}, {place.postalCode} {place.city}
-            <br />
-            {t(place.hours, locale)}
-          </p>
-          <span className="mt-5 text-sm text-brand">{t(ui.map, locale)}</span>
-        </a>
+        <VisitPanel locale={locale} layout="card" />
         <a href={wholesaleMail(locale)} className="lift flex flex-col border border-line bg-foam p-6">
           <p className="text-xs uppercase tracking-[0.18em] text-brand">{sk ? "Podnik" : "A venue"}</p>
           <h2 className="mt-3 font-display text-3xl">{sk ? "General na čap." : "General on tap."}</h2>
@@ -119,11 +111,27 @@ export function HomeView({ locale }: { locale: Locale }) {
             </p>
             <ol className="mt-6 grid grid-cols-2 gap-3 text-sm">
               {(sk
-                ? ["2016 Prvé plány", "2018 Prvé várky", "2021 Plechovky", "2025 Nealko"]
-                : ["2016 First plans", "2018 First batches", "2021 Cans", "2025 No-alcohol beers"]
+                ? [
+                    { label: "2016 Prvé plány", href: "" },
+                    { label: "2018 Prvé várky", href: "" },
+                    { label: "2021 Plechovky", href: "/piva" },
+                    { label: "2025 Nealko", href: "/piva#none" },
+                  ]
+                : [
+                    { label: "2016 First plans", href: "" },
+                    { label: "2018 First batches", href: "" },
+                    { label: "2021 Cans", href: "/piva" },
+                    { label: "2025 No-alcohol beers", href: "/piva#none" },
+                  ]
               ).map((item) => (
-                <li key={item} className="border-t border-ink pt-2">
-                  {item}
+                <li key={item.label} className="border-t border-ink pt-2">
+                  {item.href ? (
+                    <Link href={locPath(locale, item.href)} className="inline-flex min-h-11 items-center underline decoration-brand">
+                      {item.label}
+                    </Link>
+                  ) : (
+                    item.label
+                  )}
                 </li>
               ))}
             </ol>

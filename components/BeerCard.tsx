@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ui } from "@/content/ui";
 import type { Beer, Locale } from "@/content/types";
 import { locPath, shop, t } from "@/lib/site";
 
@@ -17,9 +18,22 @@ export function BeerCard({ beer, locale }: { beer: Beer; locale: Locale }) {
           <Link href={locPath(locale, `/piva/${beer.slug}`)}>{beer.name}</Link>
         </h2>
         <p className="mt-2 flex-1 text-sm">{t(beer.summary, locale)}</p>
-        <p className="mt-3 text-sm text-muted">
-          {[beer.plato, beer.abv ? t(beer.abv, locale) : null].filter(Boolean).join(" · ")}
-        </p>
+        {beer.plato || beer.abv ? (
+          <dl className="mt-3 grid grid-cols-2 gap-2">
+            {beer.plato ? (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted">{t(ui.plato, locale)}</dt>
+                <dd className="font-display text-2xl leading-none">{beer.plato}</dd>
+              </div>
+            ) : null}
+            {beer.abv ? (
+              <div>
+                <dt className="text-xs uppercase tracking-[0.14em] text-muted">{t(ui.abv, locale)}</dt>
+                <dd className="font-display text-2xl leading-none">{t(beer.abv, locale)}</dd>
+              </div>
+            ) : null}
+          </dl>
+        ) : null}
       </div>
     </article>
   );
@@ -32,7 +46,7 @@ export function ShopLinks({ beer, locale }: { beer: Beer; locale: Locale }) {
         <li key={format.kind + format.label.sk}>
           <a
             href={shopUrl[format.kind]}
-            className="block border border-ink px-3 py-3 hover:bg-ink hover:text-paper"
+            className="flex min-h-11 flex-col justify-center border border-ink px-3 py-3 hover:bg-ink hover:text-paper"
           >
             <span className="block text-xs uppercase tracking-[0.14em] text-brand">
               {locale === "sk" ? "E-shop" : "Shop"}

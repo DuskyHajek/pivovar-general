@@ -2,16 +2,10 @@ import { ui } from "@/content/ui";
 import type { Locale } from "@/content/types";
 import { place, t } from "@/lib/site";
 
-export function VisitPanel({ locale, layout }: { locale: Locale; layout: "card" | "feature" | "line" }) {
+export function VisitPanel({ locale, layout }: { locale: Locale; layout: "feature" | "line" }) {
   const sk = locale === "sk";
-  const photo = layout === "feature" ? "/media/brewery.webp" : "/media/flight.webp";
-  const alt = sk
-    ? layout === "feature"
-      ? "Pivovar General v Bratislave"
-      : "Pohár piva pred pivovarom General"
-    : layout === "feature"
-      ? "Pivovar General in Bratislava"
-      : "A glass of beer outside Pivovar General";
+  const photo = "/media/brewery.webp";
+  const alt = sk ? "Pivovar General v Bratislave" : "Pivovar General in Bratislava";
 
   if (layout === "line") {
     return (
@@ -37,16 +31,6 @@ export function VisitPanel({ locale, layout }: { locale: Locale; layout: "card" 
       <span className="mt-5 inline-flex min-h-11 items-center text-sm text-brand">{t(ui.map, locale)}</span>
     </>
   );
-
-  if (layout === "card") {
-    return (
-      <a href={place.map} className="pop lift flex flex-col overflow-hidden border border-line bg-foam">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo} alt={alt} className="aspect-[16/10] w-full object-cover" />
-        <div className="flex flex-1 flex-col p-6">{copy}</div>
-      </a>
-    );
-  }
 
   return (
     <section className="mt-8 grid items-stretch gap-4 md:grid-cols-2">

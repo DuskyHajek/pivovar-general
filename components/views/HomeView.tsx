@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BeerCard } from "@/components/BeerCard";
 import { JsonLd } from "@/components/SiteFrame";
-import { VisitPanel } from "@/components/VisitPanel";
 import { beers } from "@/content/beers";
 import { posts } from "@/content/posts";
 import { ui } from "@/content/ui";
@@ -63,24 +62,50 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 pb-12 md:grid-cols-3">
-        <a href={shop.home} className="lift flex flex-col border border-line bg-foam p-6">
-          <p className="text-xs uppercase tracking-[0.18em] text-brand">{t(ui.shop, locale)}</p>
-          <h2 className="mt-3 font-display text-3xl">{sk ? "Objednajte v e-shope." : "Order from the shop."}</h2>
-          <p className="mt-3 flex-1 text-sm">
-            {sk ? "Plechovky, party súdky a sudy. Aktuálna cena je tam." : "Cans, party kegs and kegs. The current price is there."}
-          </p>
-          <span className="mt-5 text-sm text-brand">{sk ? "Otvoriť e-shop" : "Open the shop"}</span>
-        </a>
-        <VisitPanel locale={locale} layout="card" />
-        <a href={wholesaleMail(locale)} className="lift flex flex-col border border-line bg-foam p-6">
-          <p className="text-xs uppercase tracking-[0.18em] text-brand">{sk ? "Podnik" : "A venue"}</p>
-          <h2 className="mt-3 font-display text-3xl">{sk ? "General na čape." : "General on tap."}</h2>
-          <p className="mt-3 flex-1 text-sm">
-            {sk ? "Bary, reštaurácie aj pivotéky. Veľkoobchod má na starosti Tomáš." : "Bars, restaurants and bottle shops. Tomáš handles wholesale."}
-          </p>
-          <span className="mt-5 text-sm text-brand">{sk ? "Napísať Tomášovi" : "Email Tomáš"}</span>
-        </a>
+      <section className="mx-auto grid max-w-6xl items-stretch gap-4 px-4 pb-12 md:grid-cols-[0.9fr_1.1fr]">
+        <div className="pop lift relative min-h-56 overflow-hidden sm:min-h-72 md:min-h-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/flight.webp"
+            alt={sk ? "Pohár piva pred pivovarom General" : "A glass of beer outside Pivovar General"}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: "62% 28%" }}
+          />
+        </div>
+        <div className="grid gap-3">
+          {[
+            {
+              href: shop.home,
+              kicker: t(ui.shop, locale),
+              title: sk ? "Objednajte v e-shope." : "Order from the shop.",
+              text: sk ? "Plechovky, party súdky a sudy. Aktuálna cena je tam." : "Cans, party kegs and kegs. The current price is there.",
+              action: sk ? "Otvoriť e-shop" : "Open the shop",
+            },
+            {
+              href: place.map,
+              kicker: sk ? "Predajňa" : "The shop",
+              title: sk ? "Príďte na Magnetovú." : "Come to Magnetová.",
+              text: `${place.street}, ${place.postalCode} ${place.city} · ${t(place.hours, locale)}`,
+              action: t(ui.map, locale),
+            },
+            {
+              href: wholesaleMail(locale),
+              kicker: sk ? "Podnik" : "A venue",
+              title: sk ? "General na čape." : "General on tap.",
+              text: sk ? "Bary, reštaurácie aj pivotéky. Veľkoobchod má na starosti Tomáš." : "Bars, restaurants and bottle shops. Tomáš handles wholesale.",
+              action: sk ? "Napísať Tomášovi" : "Email Tomáš",
+            },
+          ].map((way) => (
+            <a key={way.href} href={way.href} className="pop flex flex-col gap-3 border border-line bg-foam p-4 sm:flex-row sm:items-center">
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs uppercase tracking-[0.18em] text-brand">{way.kicker}</span>
+                <span className="mt-1 block font-display text-2xl leading-none sm:text-3xl">{way.title}</span>
+                <span className="mt-2 block text-sm">{way.text}</span>
+              </span>
+              <span className="inline-flex min-h-11 w-full items-center justify-center border border-ink px-4 text-sm sm:w-44 sm:shrink-0">{way.action}</span>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8">
